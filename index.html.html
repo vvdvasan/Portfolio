@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<!--
+    DANAVASAN V - AI/ML ENGINEER PORTFOLIO
+    
+    IMPORTANT: For this portfolio to work correctly, keep these files in the SAME folder:
+    1. portfolio-enhanced.html (this file)
+    2. infosys_dashboard_demo.mp4
+    3. Danavasan_V_Infosys_Completion_Certificate.png
+    4. Danavasan_V_AIML_Intern.pdf
+    
+    All files must be in the same directory for videos, images, and PDF to display properly.
+-->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Danavasan V - AI/ML Engineer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #00d4ff;
+            --secondary: #0066ff;
+            --accent: #00ff88;
+            --dark-bg: #0a0e27;
+            --card-bg: #141b3d;
+            --text-primary: #ffffff;
+            --text-secondary: #a8b2d1;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--dark-bg);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Animated background */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.1;
+        }
+
+        .bg-animation::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, var(--primary) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: slide 20s linear infinite;
+        }
+
+        @keyframes slide {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        /* Header */
+        header {
+            background: rgba(20, 27, 61, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 2px solid rgba(0, 212, 255, 0.2);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.3s;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+            text-align: center;
+            min-height: 60vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-content h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-content .subtitle {
+            font-size: 1.5rem;
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-content p {
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .highlight {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            font-weight: 600;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary);
+            color: var(--dark-bg);
+        }
+
+        .hero-image {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .profile-img {
+            width: 350px;
+            height: 350px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid var(--primary);
+            box-shadow: 0 0 50px rgba(0, 212, 255, 0.5);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* Stats Section */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 4rem auto;
+            padding: 0 2rem;
+        }
+
+        .stat-card {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            transition: all 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.2);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            margin-top: 0.5rem;
+        }
+
+        /* Section */
+        section {
+            max-width: 1200px;
+            margin: 4rem auto;
+            padding: 2rem;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            text-align: center;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Articles Section */
+        .articles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .article-card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            transition: all 0.3s;
+        }
+
+        .article-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+            box-shadow: 0 20px 40px rgba(0, 212, 255, 0.2);
+        }
+
+        .article-header {
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.2), rgba(0, 255, 136, 0.2));
+            padding: 2rem;
+        }
+
+        .article-card h3 {
+            color: var(--primary);
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .article-platform {
+            display: inline-block;
+            background: rgba(0, 255, 136, 0.2);
+            color: var(--accent);
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            margin-top: 0.5rem;
+        }
+
+        .article-body {
+            padding: 1.5rem;
+        }
+
+        .article-body p {
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+        }
+
+        .article-date {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Skills */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .skill-category {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 15px;
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            transition: all 0.3s;
+        }
+
+        .skill-category:hover {
+            border-color: var(--primary);
+            transform: translateY(-5px);
+        }
+
+        .skill-category h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .skill-tag {
+            background: rgba(0, 212, 255, 0.1);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            border: 1px solid rgba(0, 212, 255, 0.3);
+        }
+
+        /* Projects */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            transition: all 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+            box-shadow: 0 20px 40px rgba(0, 212, 255, 0.2);
+        }
+
+        .project-header {
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.2), rgba(0, 255, 136, 0.2));
+            padding: 2rem;
+        }
+
+        .project-card h3 {
+            color: var(--primary);
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .project-badge {
+            display: inline-block;
+            background: rgba(0, 255, 136, 0.2);
+            color: var(--accent);
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            margin-top: 0.5rem;
+        }
+
+        .project-video {
+            width: 100%;
+            border-radius: 10px;
+            margin-top: 1rem;
+        }
+
+        .project-body {
+            padding: 1.5rem;
+        }
+
+        .project-body p {
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+        }
+
+        .project-stats {
+            display: flex;
+            gap: 1.5rem;
+            margin: 1rem 0;
+            font-size: 0.9rem;
+        }
+
+        .project-stat {
+            color: var(--text-secondary);
+        }
+
+        .project-stat strong {
+            color: var(--accent);
+        }
+
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin: 1rem 0;
+        }
+
+        .tech-tag {
+            background: rgba(102, 126, 234, 0.2);
+            color: #8b9fd9;
+            padding: 0.3rem 0.8rem;
+            border-radius: 12px;
+            font-size: 0.85rem;
+        }
+
+        .project-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .project-link {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .project-link:hover {
+            color: var(--accent);
+        }
+
+        /* Experience */
+        .experience-timeline {
+            position: relative;
+            padding-left: 3rem;
+        }
+
+        .experience-timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(180deg, var(--primary), var(--accent));
+        }
+
+        .experience-item {
+            position: relative;
+            margin-bottom: 3rem;
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 15px;
+            border: 1px solid rgba(0, 212, 255, 0.2);
+        }
+
+        .experience-item::before {
+            content: '';
+            position: absolute;
+            left: -3.5rem;
+            top: 2rem;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: var(--primary);
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.5);
+        }
+
+        .experience-header {
+            margin-bottom: 1rem;
+        }
+
+        .experience-header h3 {
+            color: var(--primary);
+            font-size: 1.5rem;
+        }
+
+        .company {
+            color: var(--accent);
+            font-size: 1.1rem;
+            margin: 0.3rem 0;
+        }
+
+        .duration {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .achievement {
+            background: rgba(0, 255, 136, 0.1);
+            border-left: 3px solid var(--accent);
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 5px;
+        }
+
+        .achievement strong {
+            color: var(--accent);
+        }
+
+        /* Certifications */
+        .cert-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .cert-card {
+            background: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            transition: all 0.3s;
+        }
+
+        .cert-card:hover {
+            border-color: var(--primary);
+            transform: translateX(5px);
+        }
+
+        .cert-icon {
+            font-size: 2rem;
+        }
+
+        .cert-info h4 {
+            color: var(--primary);
+            margin-bottom: 0.3rem;
+        }
+
+        .cert-info p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* Infosys Certificate Display */
+        .cert-image-container {
+            text-align: center;
+            margin: 2rem 0;
+            padding: 2rem;
+            background: var(--card-bg);
+            border-radius: 15px;
+            border: 1px solid rgba(0, 212, 255, 0.2);
+        }
+
+        .cert-image {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .cert-image:hover {
+            transform: scale(1.02);
+        }
+
+        /* Resume Section */
+        .resume-viewer {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 15px;
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            margin-top: 2rem;
+        }
+
+        .resume-embed {
+            width: 100%;
+            height: 800px;
+            border: none;
+            border-radius: 10px;
+            background: white;
+        }
+
+        /* Contact */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .contact-card {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            transition: all 0.3s;
+        }
+
+        .contact-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-5px);
+        }
+
+        .contact-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact-card h3 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-card a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .contact-card a:hover {
+            color: var(--accent);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--card-bg);
+            padding: 2rem;
+            text-align: center;
+            border-top: 2px solid rgba(0, 212, 255, 0.2);
+            margin-top: 4rem;
+        }
+
+        footer p {
+            color: var(--text-secondary);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+
+            .nav-links {
+                gap: 1rem;
+                font-size: 0.9rem;
+            }
+
+            .profile-img {
+                width: 250px;
+                height: 250px;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+
+            .resume-embed {
+                height: 600px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-animation"></div>
+
+    <header>
+        <nav>
+            <div class="logo">Danavasan V</div>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#articles">Articles</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#resume">Resume</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="about" class="hero">
+        <div class="hero-content" style="max-width: 800px; margin: 0 auto;">
+            <h1>Danavasan V</h1>
+            <div class="subtitle">AI/ML Engineer</div>
+            <p>
+                I'm deeply interested in using the latest cutting-edge technology in applications, 
+                especially in <span class="highlight">AI and machine learning</span>. I love working 
+                alongside AI to build intelligent systems and explore the intersection of 
+                <span class="highlight">artificial intelligence and cybersecurity</span>.
+            </p>
+            <p>
+                Achieved <span class="highlight">99.62% accuracy</span> in production-grade AI 
+                forecasting systems. Currently pursuing Honours in Automobile Engineering at KCT 
+                with expertise in time series forecasting, NLP, and predictive analytics.
+            </p>
+            <div class="cta-buttons">
+                <a href="#contact" class="btn btn-primary">Let's Collaborate</a>
+                <a href="Danavasan_V_AIML_Intern.pdf" download class="btn btn-secondary">Download Resume</a>
+                <a href="https://github.com/vvdvasan" target="_blank" class="btn btn-secondary">View GitHub</a>
+            </div>
+        </div>
+    </section>
+
+    <div class="stats">
+        <div class="stat-card">
+            <div class="stat-number">99.62%</div>
+            <div class="stat-label">Forecasting Accuracy</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number">20+</div>
+            <div class="stat-label">Google Cloud Certifications</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number">2</div>
+            <div class="stat-label">Technical Internships</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number">8.11</div>
+            <div class="stat-label">CGPA (Honours)</div>
+        </div>
+    </div>
+
+    <section id="articles">
+        <h2 class="section-title">Articles & Publications</h2>
+        <div class="articles-grid">
+            <div class="article-card">
+                <div class="article-header">
+                    <h3>Reviving Retro Gaming with Modern AI: Building Snake with A* Pathfinding</h3>
+                    <span class="article-platform">AWS Builder Center</span>
+                </div>
+                <div class="article-body">
+                    <div class="article-date">Published: December 21, 2025</div>
+                    <p>
+                        Deep dive into implementing modern AI pathfinding algorithms in classic games. 
+                        Covers A* algorithm implementation, priority queues, Manhattan heuristics, and 
+                        real-time multi-agent collision detection using React, JavaScript, and HTML Canvas.
+                    </p>
+                    <div class="project-tech">
+                        <span class="tech-tag">A* Pathfinding</span>
+                        <span class="tech-tag">Game AI</span>
+                        <span class="tech-tag">React</span>
+                        <span class="tech-tag">JavaScript</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="https://builder.aws.com/post/37AKmmFyYlxTfVpf8ahnppslHi_p/reviving-retro-gaming-with-modern-ai-building-snake-with-a-pathfinding" target="_blank" class="project-link">Read Article →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <h2 class="section-title">Featured Projects</h2>
+        <div class="projects-grid">
+            <div class="project-card">
+                <div class="project-header">
+                    <h3>E-Commerce Competitor Intelligence System</h3>
+                    <span class="project-badge">Production-Grade AI</span>
+                    <video class="project-video" controls>
+                        <source src="infosys_dashboard_demo.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                </div>
+                <div class="project-body">
+                    <p>
+                        AI-powered competitor analysis platform combining time series forecasting and 
+                        sentiment analysis to deliver comprehensive market intelligence.
+                    </p>
+                    <div class="project-stats">
+                        <div class="project-stat"><strong>0.38% MAPE</strong> accuracy</div>
+                        <div class="project-stat"><strong>85%</strong> time saved</div>
+                    </div>
+                    <div class="achievement">
+                        <strong>Key Achievement:</strong> Identified ₹1,613 in competitive pricing 
+                        opportunities through systematic analysis of 447 days of historical data
+                    </div>
+                    <div class="project-tech">
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">Amazon Chronos</span>
+                        <span class="tech-tag">Meta Llama 3.3 70B</span>
+                        <span class="tech-tag">Streamlit</span>
+                        <span class="tech-tag">Groq API</span>
+                        <span class="tech-tag">NLP</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="https://github.com/vvdvasan/infosys-competitor-tracker" target="_blank" class="project-link">View on GitHub →</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-header">
+                    <h3>Retro Snake AI</h3>
+                    <span class="project-badge">Game AI</span>
+                </div>
+                <div class="project-body">
+                    <p>
+                        Classic Snake game with intelligent AI opponent using A* pathfinding algorithm, 
+                        featuring Manhattan heuristic and real-time collision detection.
+                    </p>
+                    <div class="project-stats">
+                        <div class="project-stat"><strong>A* Algorithm</strong></div>
+                        <div class="project-stat"><strong>Multi-agent Logic</strong></div>
+                    </div>
+                    <div class="achievement">
+                        <strong>Technical Highlight:</strong> Implemented priority queue with Manhattan 
+                        heuristic for optimal pathfinding and multi-agent collision detection in vanilla JS + Canvas
+                    </div>
+                    <div class="project-tech">
+                        <span class="tech-tag">JavaScript</span>
+                        <span class="tech-tag">HTML5 Canvas</span>
+                        <span class="tech-tag">A* Pathfinding</span>
+                        <span class="tech-tag">Game AI</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="https://github.com/vvdvasan/retro-snake-ai-kiro" target="_blank" class="project-link">View on GitHub →</a>
+                        <a href="https://builder.aws.com/post/37AKmmFyYlxTfVpf8ahnppslHi_p/reviving-retro-gaming-with-modern-ai-building-snake-with-a-pathfinding" target="_blank" class="project-link">Read Article →</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-header">
+                    <h3>IoT Vehicle Telemetry System</h3>
+                    <span class="project-badge">Embedded Systems</span>
+                </div>
+                <div class="project-body">
+                    <p>
+                        Real-time data acquisition system for Formula Student race vehicle, enabling 
+                        performance monitoring across powertrain systems.
+                    </p>
+                    <div class="project-stats">
+                        <div class="project-stat"><strong>30%</strong> faster testing</div>
+                        <div class="project-stat"><strong>Real-time</strong> monitoring</div>
+                    </div>
+                    <div class="achievement">
+                        <strong>Impact:</strong> Reduced vehicle testing cycle time by 30% through 
+                        data-driven performance optimization
+                    </div>
+                    <div class="project-tech">
+                        <span class="tech-tag">IoT</span>
+                        <span class="tech-tag">CAN Bus</span>
+                        <span class="tech-tag">Embedded C</span>
+                        <span class="tech-tag">Microcontrollers</span>
+                        <span class="tech-tag">Sensor Integration</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="experience">
+        <h2 class="section-title">Experience</h2>
+        <div class="experience-timeline">
+            <div class="experience-item">
+                <div class="experience-header">
+                    <h3>AI/ML Engineering Intern</h3>
+                    <div class="company">Infosys Springboard</div>
+                    <div class="duration">October 2025 - December 2025 | Remote</div>
+                </div>
+                <div class="cert-image-container">
+                    <img src="Danavasan_V_Infosys_Completion_Certificate.png" alt="Infosys Completion Certificate" class="cert-image">
+                    <p style="color: var(--text-secondary); margin-top: 1rem;">
+                        <strong>Certificate of Completion</strong> - Internship 6.0: Development for Real Time Competitor Strategy Tracker for E-commerce
+                    </p>
+                </div>
+                <div class="achievement">
+                    <strong>99.62% Accuracy Achievement:</strong> Deployed Amazon Chronos foundation 
+                    model for price forecasting, outperforming traditional ARIMA/LSTM by 40%
+                </div>
+                <div class="achievement">
+                    <strong>Advanced NLP Implementation:</strong> Integrated Meta Llama 3.3 70B via 
+                    Groq API for sentiment analysis, processing 86+ reviews with multi-label classification
+                </div>
+                <div class="achievement">
+                    <strong>Business Impact:</strong> Identified ₹1,613 in pricing opportunities and 
+                    reduced manual monitoring time by 85% through automated analytics pipeline
+                </div>
+                <p style="color: var(--text-secondary); margin-top: 1rem;">
+                    <strong>Tech Stack:</strong> Python, Amazon Chronos, Meta Llama 3.3 70B, Groq API, 
+                    Streamlit, Pandas, SQLite, Statistical Analysis (ADF/KPSS)
+                </p>
+            </div>
+
+            <div class="experience-item">
+                <div class="experience-header">
+                    <h3>Cybersecurity Engineering Intern</h3>
+                    <div class="company">Techland Automation</div>
+                    <div class="duration">June 2025 | Trichy, Tamil Nadu</div>
+                </div>
+                <div class="achievement">
+                    <strong>Security Assessment:</strong> Conducted network vulnerability analysis using 
+                    Nmap, Wireshark, and Metasploit Framework
+                </div>
+                <div class="achievement">
+                    <strong>Penetration Testing:</strong> Gained hands-on experience with ethical hacking 
+                    methodologies and security threat identification
+                </div>
+                <p style="color: var(--text-secondary); margin-top: 1rem;">
+                    <strong>Skills Developed:</strong> Network Security, Vulnerability Assessment, 
+                    Penetration Testing, OWASP Practices, Cryptographic Analysis
+                </p>
+            </div>
+
+            <div class="experience-item">
+                <div class="experience-header">
+                    <h3>Embedded Systems Team Member</h3>
+                    <div class="company">Team MotoKCT - GARAGE</div>
+                    <div class="duration">October 2024 - December 2024 | Coimbatore</div>
+                </div>
+                <div class="achievement">
+                    <strong>IoT Development:</strong> Created telemetry system for Formula Student race 
+                    vehicle competing in Moto Student India Season 3
+                </div>
+                <div class="achievement">
+                    <strong>Performance Optimization:</strong> Reduced testing cycle time by 30% through 
+                    embedded solutions for sensor integration and vehicle diagnostics
+                </div>
+                <p style="color: var(--text-secondary); margin-top: 1rem;">
+                    <strong>Technologies:</strong> IoT, CAN Bus, Microcontroller Programming, Sensor Networks, 
+                    Real-time Systems
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills">
+        <h2 class="section-title">Technical Skills</h2>
+        <div class="skills-grid">
+            <div class="skill-category">
+                <h3>🤖 AI/ML & Data Science</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">Machine Learning</span>
+                    <span class="skill-tag">Deep Learning</span>
+                    <span class="skill-tag">Time Series Forecasting</span>
+                    <span class="skill-tag">NLP</span>
+                    <span class="skill-tag">Sentiment Analysis</span>
+                    <span class="skill-tag">Statistical Analysis</span>
+                    <span class="skill-tag">Predictive Analytics</span>
+                </div>
+            </div>
+
+            <div class="skill-category">
+                <h3>💻 Programming & Frameworks</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">Python</span>
+                    <span class="skill-tag">SQL</span>
+                    <span class="skill-tag">JavaScript</span>
+                    <span class="skill-tag">Scikit-learn</span>
+                    <span class="skill-tag">Pandas</span>
+                    <span class="skill-tag">NumPy</span>
+                    <span class="skill-tag">Streamlit</span>
+                    <span class="skill-tag">Git/GitHub</span>
+                </div>
+            </div>
+
+            <div class="skill-category">
+                <h3>🚀 Foundation Models & APIs</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">Amazon Chronos</span>
+                    <span class="skill-tag">Meta Prophet</span>
+                    <span class="skill-tag">Llama 3.3 70B</span>
+                    <span class="skill-tag">Groq API</span>
+                    <span class="skill-tag">API Integration</span>
+                </div>
+            </div>
+
+            <div class="skill-category">
+                <h3>☁️ Cloud & Tools</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">Google Cloud Platform</span>
+                    <span class="skill-tag">Vertex AI</span>
+                    <span class="skill-tag">BigQuery ML</span>
+                    <span class="skill-tag">MLOps</span>
+                    <span class="skill-tag">Data Visualization</span>
+                    <span class="skill-tag">ETL Pipelines</span>
+                </div>
+            </div>
+
+            <div class="skill-category">
+                <h3>🔒 Security & Systems</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">Cybersecurity</span>
+                    <span class="skill-tag">Penetration Testing</span>
+                    <span class="skill-tag">Ethical Hacking</span>
+                    <span class="skill-tag">Embedded Systems</span>
+                    <span class="skill-tag">IoT</span>
+                    <span class="skill-tag">Network Security</span>
+                </div>
+            </div>
+
+            <div class="skill-category">
+                <h3>📊 Data & Analytics</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">SQLite</span>
+                    <span class="skill-tag">Data Preprocessing</span>
+                    <span class="skill-tag">Statistical Validation</span>
+                    <span class="skill-tag">Dashboard Development</span>
+                    <span class="skill-tag">Email Automation</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="certifications">
+        <h2 class="section-title">Certifications & Achievements</h2>
+        <div class="cert-grid">
+            <div class="cert-card">
+                <div class="cert-icon">🎓</div>
+                <div class="cert-info">
+                    <h4>Google Cloud Skills Boost Portfolio</h4>
+                    <p>20+ Professional Certifications in AI/ML & Cloud Computing</p>
+                </div>
+            </div>
+            <div class="cert-card">
+                <div class="cert-icon">☁️</div>
+                <div class="cert-info">
+                    <h4>GCP Professional Portfolio</h4>
+                    <p>Comprehensive expertise in Generative AI, MLOps, and Cloud Infrastructure</p>
+                </div>
+            </div>
+            <div class="cert-card">
+                <div class="cert-icon">🔒</div>
+                <div class="cert-info">
+                    <h4>Cybersecurity Certifications</h4>
+                    <p>Foundations of Cybersecurity, Play It Safe: Manage Security Risks</p>
+                </div>
+            </div>
+            <div class="cert-card">
+                <div class="cert-icon">🤖</div>
+                <div class="cert-info">
+                    <h4>Machine Learning Operations (MLOps)</h4>
+                    <p>Model Evaluation with Vertex AI - Google Cloud</p>
+                </div>
+            </div>
+            <div class="cert-card">
+                <div class="cert-icon">🏆</div>
+                <div class="cert-info">
+                    <h4>Infosys Springboard Internship</h4>
+                    <p>AI/ML Development - Real Time Competitor Strategy Tracker</p>
+                </div>
+            </div>
+        </div>
+        <div style="text-align: center; margin-top: 2rem;">
+            <a href="https://cloudskillsboost.google/public_profiles/22f70328-0188-451c-b3fb-1e95994a6aef" 
+               target="_blank" 
+               class="btn btn-primary">
+                View Complete Certification Profile
+            </a>
+        </div>
+    </section>
+
+    <section id="resume">
+        <h2 class="section-title">Resume</h2>
+        <div style="text-align: center; margin-bottom: 2rem;">
+            <a href="Danavasan_V_AIML_Intern.pdf" download class="btn btn-primary">Download Resume (PDF)</a>
+        </div>
+        <div class="resume-viewer">
+            <iframe src="Danavasan_V_AIML_Intern.pdf" class="resume-embed"></iframe>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2 class="section-title">Let's Collaborate</h2>
+        <p style="text-align: center; color: var(--text-secondary); max-width: 600px; margin: 0 auto 3rem;">
+            I'm always interested in collaborating on innovative AI/ML projects, especially those 
+            involving cutting-edge technologies and real-world applications.
+        </p>
+        <div class="contact-grid">
+            <div class="contact-card">
+                <div class="contact-icon">📧</div>
+                <h3>Email</h3>
+                <a href="/cdn-cgi/l/email-protection#bcd8ddd2ddcaddcfddd2ca8d8efcdbd1ddd5d092dfd3d1"><span class="__cf_email__" data-cfemail="7f1b1e111e091e0c1e11094e4d3f18121e1613511c1012">[email&#160;protected]</span></a>
+            </div>
+            <div class="contact-card">
+                <div class="contact-icon">💼</div>
+                <h3>LinkedIn</h3>
+                <a href="https://linkedin.com/in/vvd-vasan" target="_blank">linkedin.com/in/vvd-vasan</a>
+            </div>
+            <div class="contact-card">
+                <div class="contact-icon">💻</div>
+                <h3>GitHub</h3>
+                <a href="https://github.com/vvdvasan" target="_blank">github.com/vvdvasan</a>
+            </div>
+            <div class="contact-card">
+                <div class="contact-icon">📍</div>
+                <h3>Location</h3>
+                <p style="color: var(--text-secondary);">Coimbatore, Tamil Nadu, India</p>
+            </div>
+        </div>
